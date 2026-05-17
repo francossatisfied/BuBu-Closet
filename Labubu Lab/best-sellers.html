@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Sellers — BuBu Closet</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.bs-hero { background: linear-gradient(180deg, #fff7e8 0%, var(--cream) 100%); padding: 60px 48px 50px; text-align: center; position: relative; overflow: hidden; }
+.bs-hero .crown { font-size: 50px; display: block; margin-bottom: 8px; }
+.bs-hero h1 { font: 900 clamp(40px, 5vw, 64px) Nunito; text-transform: uppercase; letter-spacing: -.02em; line-height: .95; margin-bottom: 12px; }
+.bs-hero h1 span { color: var(--gold); }
+.bs-hero p { font-size: 15px; color: var(--brown2); max-width: 540px; margin: 0 auto; line-height: 1.55; }
+.bs-stats { display: flex; gap: 36px; justify-content: center; margin-top: 24px; flex-wrap: wrap; }
+.bs-stat strong { display: block; font: 900 32px Nunito; color: var(--brown); }
+.bs-stat span { font: 600 11px Nunito; color: var(--brown3); text-transform: uppercase; letter-spacing: .06em; }
+
+/* PODIUM (top 3) */
+.podium { padding: 48px 48px 28px; max-width: 1280px; margin: 0 auto; }
+.podium-grid { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 18px; align-items: end; }
+@media (max-width: 900px) { .podium-grid { grid-template-columns: 1fr; } }
+.pod { background: #fff; border-radius: 20px; overflow: hidden; border: 2px solid var(--border); position: relative; cursor: pointer; transition: transform .25s; display: flex; flex-direction: column; }
+.pod:hover { transform: translateY(-6px); box-shadow: 0 24px 50px rgba(44,26,14,.14); }
+.pod.gold { border-color: var(--gold); }
+.pod-rank { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); width: 64px; height: 64px; border-radius: 50%; background: var(--gold); color: #fff; display: flex; align-items: center; justify-content: center; font: 900 28px Nunito; box-shadow: 0 6px 16px rgba(232,168,32,.4); z-index: 2; border: 4px solid #fff; }
+.pod.silver .pod-rank { background: #b8b3ad; }
+.pod.bronze .pod-rank { background: #b87340; }
+.pod-img-wrap { background: var(--cream); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; padding-top: 30px; overflow: hidden; }
+.pod.gold .pod-img-wrap { padding-top: 36px; min-height: 320px; }
+.pod-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.pod-body { padding: 18px 22px 22px; text-align: center; }
+.pod-name { font: 800 16px Nunito; color: var(--brown); margin-bottom: 4px; }
+.pod-stars { color: var(--gold); font-size: 13px; margin-bottom: 6px; }
+.pod-stars span { color: var(--brown3); margin-left: 4px; font-weight: 600; font-family: Nunito; font-size: 11px; }
+.pod-price { font: 900 20px Nunito; color: var(--brown); margin-bottom: 12px; }
+.pod-sold { font: 600 11px Nunito; color: var(--brown3); margin-bottom: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.pod-sold strong { color: var(--coral); font-weight: 900; }
+.pod-btn { width: 100%; padding: 11px; background: var(--brown); color: #fff; border: none; border-radius: 50px; font: 800 12px Nunito; letter-spacing: .04em; cursor: pointer; transition: background .2s; }
+.pod-btn:hover { background: var(--coral); }
+
+/* Testimonials */
+.testi { background: var(--cream2); padding: 56px 48px; margin: 40px 0; }
+.testi-inner { max-width: 1100px; margin: 0 auto; }
+.testi h2 { font: 900 26px Nunito; text-transform: uppercase; text-align: center; margin-bottom: 36px; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+@media (max-width: 880px) { .testi-grid { grid-template-columns: 1fr; } }
+.t-card { background: #fff; border-radius: 16px; padding: 26px; border: 1px solid var(--border); }
+.t-stars { color: var(--gold); font-size: 16px; margin-bottom: 10px; }
+.t-quote { font: 500 14px Nunito; color: var(--brown2); line-height: 1.6; margin-bottom: 16px; font-style: italic; }
+.t-quote::before { content: '"'; color: var(--coral); font-size: 32px; font-weight: 900; line-height: 0; vertical-align: -10px; margin-right: 4px; }
+.t-who { display: flex; gap: 12px; align-items: center; }
+.t-av { width: 42px; height: 42px; border-radius: 50%; background: var(--cream); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font: 800 14px Nunito; color: var(--brown); }
+.t-name { font: 800 13px Nunito; color: var(--brown); }
+.t-meta { font: 500 11px Nunito; color: var(--brown3); }
+
+/* Trust strip */
+.trust { padding: 30px 48px; background: var(--brown); color: #fff; }
+.trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; text-align: center; }
+@media (max-width: 700px) { .trust-grid { grid-template-columns: 1fr 1fr; } }
+.trust-grid strong { font: 900 28px Nunito; display: block; color: #fff; margin-bottom: 4px; }
+.trust-grid span { font: 600 11.5px Nunito; color: #c0a890; letter-spacing: .06em; text-transform: uppercase; }
+</style>
+</head>
+<body data-screen-label="Best Sellers">
+
+<div class="ann">
+  <div class="ann-l">🧡 <strong>FREE SHIPPING</strong>&nbsp;on orders over $49</div>
+  <div class="ann-r">
+    <svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    Worldwide Shipping &nbsp;&#8964;
+  </div>
+</div>
+
+<header class="hdr">
+  <a href="index.html" class="logo"><img src="img/logo-full.png" alt="BuBu Closet"></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="new-in.html">New In</a>
+    <a href="best-sellers.html" class="on">Best Sellers</a>
+    <a href="accessories.html">Accessories</a>
+    <a href="about.html">About Us</a>
+  </nav>
+  <div class="hdr-icons">
+    <svg data-action="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <svg data-action="account" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <div class="cart-w" data-action="cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="cart-dot" data-cart-count>0</div>
+    </div>
+  </div>
+</header>
+
+<section class="bs-hero">
+  <svg class="sp" style="top:40px;left:80px;" width="40" height="40" viewBox="0 0 30 30"><path d="M15 3l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="none" stroke="#e8b840" stroke-width="1.5"/></svg>
+  <svg class="sp" style="top:120px;right:100px;" width="22" height="22" viewBox="0 0 22 22"><path d="M11 1l1.4 7.6L20 11l-7.6 1.4L11 21l-1.4-7.6L2 11l7.6-1.4z" fill="#e8b840"/></svg>
+  <span class="crown">👑</span>
+  <h1>Customer <span>Favorites</span></h1>
+  <p>The outfits Bubu lovers can't stop buying. Ranked by you — over 10,000 happy Labubus dressed.</p>
+  <div class="bs-stats">
+    <div class="bs-stat"><strong id="totalSold">—</strong><span>Items Sold</span></div>
+    <div class="bs-stat"><strong id="avgRating">—</strong><span>Avg Rating</span></div>
+    <div class="bs-stat"><strong id="totalReviews">—</strong><span>Reviews</span></div>
+  </div>
+</section>
+
+<!-- PODIUM -->
+<section class="podium">
+  <div class="podium-grid" id="podium"></div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust">
+  <div class="trust-grid">
+    <div><strong>10K+</strong><span>Happy Customers</span></div>
+    <div><strong>4.9★</strong><span>Average Rating</span></div>
+    <div><strong>30 Day</strong><span>Easy Returns</span></div>
+    <div><strong>1-2 Day</strong><span>Fast Shipping</span></div>
+  </div>
+</div>
+
+<!-- ALL BEST SELLERS -->
+<section class="section">
+  <div class="section-hdr">
+    <div>
+      <h2 class="section-ttl">All Top Picks <span class="hrt">⭐</span></h2>
+      <p class="section-sub">Ranked by sales over the last 90 days.</p>
+    </div>
+    <a href="shop.html" class="view-all">Shop Everything &nbsp;→</a>
+  </div>
+  <div class="pg" id="grid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <div class="testi-inner">
+    <h2>Why 10,000+ Bubu Parents Love Us ♡</h2>
+    <div class="testi-grid">
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">The quality is unreal for the price! Every outfit fits perfectly and the details are so cute. My Labubu has a bigger wardrobe than me now 😅</p>
+        <div class="t-who"><div class="t-av">EM</div><div><div class="t-name">Emily M.</div><div class="t-meta">Verified Customer · 14 orders</div></div></div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">Fast shipping, adorable packaging, and the outfits make my niece's Labubu absolutely glow. Will be buying every new drop!</p>
+        <div class="t-who"><div class="t-av">SL</div><div><div class="t-name">Sarah L.</div><div class="t-meta">Verified Customer · 8 orders</div></div></div>
+      </div>
+      <div class="t-card">
+        <div class="t-stars">★★★★★</div>
+        <p class="t-quote">The denim overall set is a 10/10 — looks exactly like the photos. Soft fabric, easy to put on and off, and the bucket hat is the chef's kiss 👌</p>
+        <div class="t-who"><div class="t-av">JK</div><div><div class="t-name">Jamie K.</div><div class="t-meta">Verified Customer · 5 orders</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="site.js"></script>
+<script>
+function stars(r) {
+  const full = Math.floor(r);
+  const half = r - full >= 0.5;
+  let s = '★'.repeat(full);
+  if (half) s += '½';
+  s += '☆'.repeat(5 - full - (half ? 1 : 0));
+  return s;
+}
+
+function renderPodium() {
+  const top = bubu.products.slice().sort((a,b)=>b.sold-a.sold).slice(0,3);
+  // Order for visual podium: 2 - 1 - 3
+  const ordered = [top[1], top[0], top[2]];
+  const classes = ['silver', 'gold', 'bronze'];
+  const ranks = [2, 1, 3];
+  document.getElementById('podium').innerHTML = ordered.map((p, i) => {
+    if (!p) return '';
+    return `
+      <div class="pod ${classes[i]}" onclick="location.href='${p.link || 'product.html'}'">
+        <div class="pod-rank">${ranks[i]}</div>
+        <div class="pod-img-wrap"><img src="${p.img}" alt="${p.name}"></div>
+        <div class="pod-body">
+          <div class="pod-name">${p.name}</div>
+          <div class="pod-stars">${stars(p.rating)} <span>(${p.reviews})</span></div>
+          <div class="pod-price">$${p.price.toFixed(2)}</div>
+          <div class="pod-sold"><strong>${p.sold.toLocaleString()}</strong> sold</div>
+          <button class="pod-btn" onclick="event.stopPropagation();bubu.addToCart({id:'${p.id}',name:'${p.name}',price:${p.price},img:'${p.img}',color:'Default',size:'One Size',qty:1})">ADD TO CART</button>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function renderGrid() {
+  const list = bubu.products.filter(p => p.isBest).sort((a,b) => b.sold - a.sold);
+  document.getElementById('grid').innerHTML = list.map(p =>
+    bubu.renderCard(p, { badge: 'Best Seller', badgeClass: 'best' })
+  ).join('');
+  bubu.rewire();
+}
+
+function renderStats() {
+  const sold = bubu.products.reduce((s,p) => s+p.sold, 0);
+  const reviews = bubu.products.reduce((s,p) => s+p.reviews, 0);
+  const avg = bubu.products.reduce((s,p) => s+p.rating*p.reviews, 0) / reviews;
+  document.getElementById('totalSold').textContent = sold.toLocaleString() + '+';
+  document.getElementById('avgRating').textContent = avg.toFixed(1) + '★';
+  document.getElementById('totalReviews').textContent = reviews.toLocaleString() + '+';
+}
+
+window.addEventListener('load', () => {
+  renderPodium(); renderGrid(); renderStats();
+});
+</script>
+</body>
+</html>

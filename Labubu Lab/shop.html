@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop All — BuBu Closet</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.shop-wrap { display: grid; grid-template-columns: 240px 1fr; gap: 36px; padding: 36px 48px; max-width: 1440px; margin: 0 auto; }
+@media (max-width: 900px) { .shop-wrap { grid-template-columns: 1fr; } .side { display:none; } }
+.side { padding-right: 24px; border-right: 1px solid var(--border); position: sticky; top: 110px; align-self: start; max-height: calc(100vh - 130px); overflow-y: auto; }
+.side h4 { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; margin-bottom: 12px; color: var(--brown); }
+.side-block { padding: 18px 0; border-bottom: 1px solid var(--border); }
+.side-block:last-child { border-bottom: none; }
+.fil-chip { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; font-size: 13px; color: var(--brown2); cursor: pointer; transition: color .2s; }
+.fil-chip:hover { color: var(--coral); }
+.fil-chip input { accent-color: var(--coral); cursor: pointer; }
+.fil-chip span.count { color: var(--brown3); font-size: 12px; }
+.price-input { display: flex; gap: 8px; margin-bottom: 8px; }
+.price-input input { width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font: 600 12px Nunito; outline: none; }
+.color-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.color-grid .sw-pick { width: 26px; height: 26px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: border .2s; position: relative; }
+.color-grid .sw-pick.on { border-color: var(--brown); }
+.shop-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 16px; flex-wrap: wrap; }
+.shop-count { font-size: 13px; color: var(--brown3); }
+.shop-count strong { color: var(--brown); }
+.sort-wrap { display: flex; align-items: center; gap: 10px; }
+.sort-wrap label { font-size: 12px; color: var(--brown3); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.sort-wrap select { padding: 8px 32px 8px 14px; border: 1.5px solid var(--border); border-radius: 50px; font: 600 13px Nunito; color: var(--brown); background: #fff; cursor: pointer; outline: none; appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239a7060' stroke-width='2.5'><polyline points='6 9 12 15 18 9'/></svg>"); background-repeat: no-repeat; background-position: right 12px center; }
+.cat-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.cat-chip { padding: 8px 18px; border-radius: 50px; border: 1.5px solid var(--border); font: 700 12px Nunito; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; background: #fff; transition: all .2s; }
+.cat-chip:hover { border-color: var(--brown); }
+.cat-chip.on { background: var(--brown); color: #fff; border-color: var(--brown); }
+.empty { padding: 60px 0; text-align: center; color: var(--brown3); font-size: 14px; }
+.clear-fil { font-size: 12px; color: var(--coral); cursor: pointer; text-decoration: underline; margin-top: 4px; }
+</style>
+</head>
+<body data-screen-label="Shop">
+
+<div class="ann">
+  <div class="ann-l">🧡 <strong>FREE SHIPPING</strong>&nbsp;on orders over $49</div>
+  <div class="ann-r">
+    <svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    Worldwide Shipping &nbsp;&#8964;
+  </div>
+</div>
+
+<header class="hdr">
+  <a href="index.html" class="logo"><img src="img/logo-full.png" alt="BuBu Closet"></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html" class="on">Shop</a>
+    <a href="new-in.html">New In</a>
+    <a href="best-sellers.html">Best Sellers</a>
+    <a href="accessories.html">Accessories</a>
+    <a href="about.html">About Us</a>
+  </nav>
+  <div class="hdr-icons">
+    <svg data-action="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <svg data-action="account" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <div class="cart-w" data-action="cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="cart-dot" data-cart-count>0</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="ph">
+  <svg class="sp" style="top:20px;left:80px;" width="22" height="22" viewBox="0 0 22 22"><path d="M11 1l1.4 7.6L20 11l-7.6 1.4L11 21l-1.4-7.6L2 11l7.6-1.4z" fill="#e8b840"/></svg>
+  <svg class="sp" style="bottom:30px;right:90px;" width="30" height="30" viewBox="0 0 30 30"><path d="M15 3l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="none" stroke="#e8b840" stroke-width="1.5"/></svg>
+  <svg class="sp" style="top:60px;right:160px;" width="18" height="18" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="#f0b8a8" stroke-width="1.5"/></svg>
+  <div class="crumb"><a href="index.html">Home</a> &nbsp;›&nbsp; Shop All</div>
+  <h1>Shop All</h1>
+  <p>Every adorable outfit, hat, bag &amp; accessory we make — all in one place. Filter to find your Labubu's next look.</p>
+</section>
+
+<div class="shop-wrap">
+
+  <!-- SIDEBAR FILTERS -->
+  <aside class="side">
+    <div class="side-block">
+      <h4>Category</h4>
+      <div id="filCats"></div>
+    </div>
+    <div class="side-block">
+      <h4>Price</h4>
+      <div class="price-input">
+        <input type="number" id="filMin" placeholder="Min" min="0">
+        <input type="number" id="filMax" placeholder="Max" min="0">
+      </div>
+      <div class="fil-chip" onclick="applyPrice()" style="color:var(--coral);font-weight:700;">Apply →</div>
+    </div>
+    <div class="side-block">
+      <h4>Color</h4>
+      <div id="filColors" class="color-grid"></div>
+    </div>
+    <div class="side-block">
+      <div class="clear-fil" onclick="clearFilters()">↺ Clear all filters</div>
+    </div>
+  </aside>
+
+  <!-- MAIN GRID -->
+  <main>
+    <div class="cat-chips" id="catChips"></div>
+    <div class="shop-top">
+      <div class="shop-count">Showing <strong id="ctNow">0</strong> of <strong id="ctTotal">0</strong> products</div>
+      <div class="sort-wrap">
+        <label for="sortSel">Sort by</label>
+        <select id="sortSel" onchange="render()">
+          <option value="featured">Featured</option>
+          <option value="new">Newest</option>
+          <option value="low">Price: Low to High</option>
+          <option value="high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="sold">Best Selling</option>
+        </select>
+      </div>
+    </div>
+    <div class="pg" id="grid"></div>
+    <div class="empty" id="empty" style="display:none;">
+      No products match your filters. <span class="clear-fil" onclick="clearFilters()">Clear filters</span>
+    </div>
+  </main>
+
+</div>
+
+<script src="site.js"></script>
+<script>
+const state = {
+  cat: new URLSearchParams(location.search).get('cat') || 'all',
+  min: null, max: null,
+  colors: new Set(),
+  sort: 'featured',
+};
+
+const CATS = [
+  { id: 'all',     label: 'All' },
+  { id: 'sets',    label: 'Outfits' },
+  { id: 'tops',    label: 'Tops' },
+  { id: 'bottoms', label: 'Bottoms' },
+  { id: 'hats',    label: 'Hats' },
+  { id: 'bags',    label: 'Bags' },
+  { id: 'shoes',   label: 'Shoes' },
+  { id: 'glasses', label: 'Glasses' },
+];
+
+function setCat(c) { state.cat = c; render(); }
+function applyPrice() {
+  state.min = parseFloat(document.getElementById('filMin').value) || null;
+  state.max = parseFloat(document.getElementById('filMax').value) || null;
+  render();
+}
+function clearFilters() {
+  state.cat = 'all'; state.min = null; state.max = null; state.colors.clear();
+  document.getElementById('filMin').value = ''; document.getElementById('filMax').value = '';
+  document.querySelectorAll('.sw-pick.on').forEach(e => e.classList.remove('on'));
+  render();
+}
+
+function build() {
+  // Top chips
+  document.getElementById('catChips').innerHTML = CATS.map(c => `<button class="cat-chip${state.cat===c.id?' on':''}" onclick="setCat('${c.id}')">${c.label}</button>`).join('');
+
+  // Sidebar cats with counts
+  document.getElementById('filCats').innerHTML = CATS.map(c => {
+    const n = c.id === 'all' ? bubu.products.length : bubu.products.filter(p => p.cat === c.id).length;
+    return `<label class="fil-chip"><span><input type="radio" name="cat" ${state.cat===c.id?'checked':''} onchange="setCat('${c.id}')"> ${c.label}</span><span class="count">${n}</span></label>`;
+  }).join('');
+
+  // Colors
+  const allColors = [...new Set(bubu.products.flatMap(p => p.colors))];
+  document.getElementById('filColors').innerHTML = allColors.map(c =>
+    `<div class="sw-pick ${state.colors.has(c)?'on':''}" style="background:${c};" onclick="toggleColor('${c}')" title="${c}"></div>`
+  ).join('');
+}
+
+function toggleColor(c) {
+  if (state.colors.has(c)) state.colors.delete(c); else state.colors.add(c);
+  render();
+}
+
+function render() {
+  build();
+  document.querySelectorAll('.cat-chip').forEach(b => b.classList.toggle('on', b.textContent.toLowerCase() === (CATS.find(c => c.id === state.cat)?.label || '').toLowerCase()));
+
+  let list = bubu.products.slice();
+  if (state.cat !== 'all') list = list.filter(p => p.cat === state.cat);
+  if (state.min !== null) list = list.filter(p => p.price >= state.min);
+  if (state.max !== null) list = list.filter(p => p.price <= state.max);
+  if (state.colors.size) list = list.filter(p => p.colors.some(c => state.colors.has(c)));
+
+  const sort = document.getElementById('sortSel').value;
+  state.sort = sort;
+  if (sort === 'new') list.sort((a,b) => b.dateAdded.localeCompare(a.dateAdded));
+  else if (sort === 'low') list.sort((a,b) => a.price - b.price);
+  else if (sort === 'high') list.sort((a,b) => b.price - a.price);
+  else if (sort === 'rating') list.sort((a,b) => b.rating - a.rating);
+  else if (sort === 'sold') list.sort((a,b) => b.sold - a.sold);
+  else list.sort((a,b) => (b.isBest?1:0) - (a.isBest?1:0));
+
+  document.getElementById('ctNow').textContent = list.length;
+  document.getElementById('ctTotal').textContent = bubu.products.length;
+
+  const grid = document.getElementById('grid');
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+  grid.innerHTML = list.map(p => bubu.renderCard(p, { badge: p.isNew ? 'New' : (p.isBest ? 'Best Seller' : null), badgeClass: p.isNew ? 'new' : (p.isBest ? 'best' : '') })).join('');
+  bubu.rewire();
+}
+
+window.addEventListener('load', render);
+</script>
+</body>
+</html>

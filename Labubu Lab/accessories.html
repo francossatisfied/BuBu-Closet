@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessories — BuBu Closet</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.ac-hero { background: linear-gradient(180deg, #fce8de 0%, var(--cream) 100%); padding: 60px 48px; position: relative; overflow: hidden; }
+.ac-hero-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+.ac-hero h1 { font: 900 clamp(40px, 5vw, 64px) Nunito; text-transform: uppercase; letter-spacing: -.02em; line-height: .95; margin-bottom: 12px; }
+.ac-hero p { font-size: 16px; color: var(--brown2); max-width: 540px; margin: 0 auto 24px; line-height: 1.55; }
+.ac-chips { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.ac-chip { padding: 10px 22px; background: #fff; border-radius: 50px; border: 1.5px solid var(--border); font: 800 12.5px Nunito; letter-spacing: .04em; cursor: pointer; transition: all .2s; text-transform: uppercase; }
+.ac-chip:hover, .ac-chip.on { background: var(--brown); color: #fff; border-color: var(--brown); }
+.ac-chip span { font-size: 11px; opacity: .7; margin-left: 4px; }
+
+/* Category sections */
+.cat-sec { padding: 56px 48px; max-width: 1320px; margin: 0 auto; scroll-margin-top: 120px; }
+.cat-sec:nth-child(even) { background: var(--cream2); margin: 0; max-width: none; padding: 56px 48px; }
+.cat-sec:nth-child(even) > .inner { max-width: 1320px; margin: 0 auto; }
+.cat-banner { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; margin-bottom: 30px; }
+@media (max-width: 800px) { .cat-banner { grid-template-columns: 1fr; } }
+.cat-banner-l h2 { font: 900 clamp(32px, 4vw, 48px) Nunito; text-transform: uppercase; line-height: .95; margin-bottom: 12px; letter-spacing: -.01em; }
+.cat-banner-l p { font-size: 15px; color: var(--brown2); line-height: 1.6; margin-bottom: 18px; max-width: 480px; }
+.cat-banner-l .cat-meta { display: flex; gap: 22px; font: 600 12px Nunito; color: var(--brown3); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 22px; }
+.cat-banner-l .cat-meta strong { color: var(--brown); font-weight: 900; }
+.cat-banner-r { aspect-ratio: 1.6; background: var(--cream); border-radius: 24px; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; }
+.cat-banner-r img { width: 70%; height: 70%; object-fit: contain; }
+.cat-banner-r .pill { position: absolute; top: 18px; left: 18px; padding: 6px 14px; background: rgba(255,255,255,.94); border-radius: 50px; font: 800 11px Nunito; letter-spacing: .06em; text-transform: uppercase; }
+
+/* Bundle CTA */
+.bundle { background: var(--brown); color: #fff; padding: 56px 48px; margin: 56px 0; text-align: center; }
+.bundle-inner { max-width: 800px; margin: 0 auto; }
+.bundle h2 { font: 900 32px Nunito; text-transform: uppercase; margin-bottom: 10px; line-height: 1; }
+.bundle h2 em { color: var(--coral); font-style: normal; }
+.bundle p { color: #c0a890; font-size: 14px; margin-bottom: 24px; }
+.bundle-row { display: flex; justify-content: center; gap: 14px; margin-bottom: 24px; flex-wrap: wrap; }
+.bundle-row .b-item { width: 130px; height: 130px; background: rgba(255,255,255,.06); border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 8px; }
+.bundle-row .b-item img { width: 100%; height: 100%; object-fit: contain; }
+.bundle-row .b-plus { display: flex; align-items: center; justify-content: center; font: 900 30px Nunito; color: var(--coral); }
+.bundle-price { font: 900 36px Nunito; color: #fff; margin-bottom: 4px; }
+.bundle-price del { color: #8a7560; font-size: 22px; font-weight: 700; margin-right: 10px; }
+.bundle-price em { color: var(--gold); font-style: normal; font-size: 16px; font-weight: 800; margin-left: 8px; letter-spacing: .04em; }
+</style>
+</head>
+<body data-screen-label="Accessories">
+
+<div class="ann">
+  <div class="ann-l">🧡 <strong>FREE SHIPPING</strong>&nbsp;on orders over $49</div>
+  <div class="ann-r">
+    <svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    Worldwide Shipping &nbsp;&#8964;
+  </div>
+</div>
+
+<header class="hdr">
+  <a href="index.html" class="logo"><img src="img/logo-full.png" alt="BuBu Closet"></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="new-in.html">New In</a>
+    <a href="best-sellers.html">Best Sellers</a>
+    <a href="accessories.html" class="on">Accessories</a>
+    <a href="about.html">About Us</a>
+  </nav>
+  <div class="hdr-icons">
+    <svg data-action="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <svg data-action="account" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <div class="cart-w" data-action="cart">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="cart-dot" data-cart-count>0</div>
+    </div>
+  </div>
+</header>
+
+<section class="ac-hero">
+  <svg class="sp" style="top:30px;left:80px;" width="22" height="22" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="#c4694f" stroke-width="1.5"/></svg>
+  <svg class="sp" style="bottom:30px;right:90px;" width="32" height="32" viewBox="0 0 30 30"><path d="M15 3l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="none" stroke="#e8b840" stroke-width="1.5"/></svg>
+  <div class="ac-hero-inner">
+    <h1>Complete the Look</h1>
+    <p>Hats, bags, shoes, glasses &amp; the tiny details that make every outfit unforgettable. Mix &amp; match away.</p>
+    <div class="ac-chips">
+      <button class="ac-chip on" onclick="scrollTo2('all')">All <span id="cnt-all"></span></button>
+      <button class="ac-chip" onclick="scrollTo2('hats')">Hats <span id="cnt-hats"></span></button>
+      <button class="ac-chip" onclick="scrollTo2('bags')">Bags <span id="cnt-bags"></span></button>
+      <button class="ac-chip" onclick="scrollTo2('shoes')">Shoes <span id="cnt-shoes"></span></button>
+      <button class="ac-chip" onclick="scrollTo2('glasses')">Glasses <span id="cnt-glasses"></span></button>
+    </div>
+  </div>
+</section>
+
+<!-- HATS -->
+<section class="cat-sec" id="sec-hats">
+  <div class="inner">
+    <div class="cat-banner">
+      <div class="cat-banner-l">
+        <h2>Hats &amp; Headwear</h2>
+        <p>From classic bucket hats to mini berets — top off every outfit with the perfect lid. All sized for 17cm Labubu.</p>
+        <div class="cat-meta"><span><strong id="m-hats">—</strong> styles</span><span>From <strong>$8.99</strong></span></div>
+        <a href="shop.html?cat=hats" class="btn-outline">Shop All Hats &nbsp;→</a>
+      </div>
+      <div class="cat-banner-r"><span class="pill">Most Popular 👑</span><img src="img/cat-hats.png" alt="Hats"></div>
+    </div>
+    <div class="pg" id="grid-hats"></div>
+  </div>
+</section>
+
+<!-- BAGS -->
+<section class="cat-sec" id="sec-bags">
+  <div class="inner">
+    <div class="cat-banner">
+      <div class="cat-banner-r"><span class="pill">New Drop ✨</span><img src="img/cat-bags.png" alt="Bags"></div>
+      <div class="cat-banner-l">
+        <h2>Bags &amp; Totes</h2>
+        <p>Tiny crossbodies, mini totes, and itty-bitty backpacks. Yes, they actually open. Yes, you can hide treats inside.</p>
+        <div class="cat-meta"><span><strong id="m-bags">—</strong> styles</span><span>From <strong>$10.99</strong></span></div>
+        <a href="shop.html?cat=bags" class="btn-outline">Shop All Bags &nbsp;→</a>
+      </div>
+    </div>
+    <div class="pg" id="grid-bags"></div>
+  </div>
+</section>
+
+<!-- SHOES -->
+<section class="cat-sec" id="sec-shoes">
+  <div class="inner">
+    <div class="cat-banner">
+      <div class="cat-banner-l">
+        <h2>Shoes &amp; Boots</h2>
+        <p>Tiny sneakers, cozy boots, and slip-ons made for adventures. Easy on, easy off — no laces to fight.</p>
+        <div class="cat-meta"><span><strong id="m-shoes">—</strong> styles</span><span>From <strong>$9.99</strong></span></div>
+        <a href="shop.html?cat=shoes" class="btn-outline">Shop All Shoes &nbsp;→</a>
+      </div>
+      <div class="cat-banner-r"><span class="pill">Comfy Fit 👟</span><img src="img/cat-shoes.png" alt="Shoes"></div>
+    </div>
+    <div class="pg" id="grid-shoes"></div>
+  </div>
+</section>
+
+<!-- GLASSES -->
+<section class="cat-sec" id="sec-glasses">
+  <div class="inner">
+    <div class="cat-banner">
+      <div class="cat-banner-r"><span class="pill">Just In 🤓</span><img src="img/cat-glasses.png" alt="Glasses"></div>
+      <div class="cat-banner-l">
+        <h2>Glasses &amp; Charms</h2>
+        <p>Round frames, sunglasses, and tiny charms to bring extra personality. Because every Bubu deserves an accessory moment.</p>
+        <div class="cat-meta"><span><strong id="m-glasses">—</strong> styles</span><span>From <strong>$6.99</strong></span></div>
+        <a href="shop.html?cat=glasses" class="btn-outline">Shop All &nbsp;→</a>
+      </div>
+    </div>
+    <div class="pg" id="grid-glasses"></div>
+  </div>
+</section>
+
+<!-- BUNDLE CTA -->
+<section class="bundle">
+  <div class="bundle-inner">
+    <h2>Build a <em>Starter Kit</em></h2>
+    <p>Hat + Bag + Shoes — everything for a complete look. Save 20% when you bundle 3+ accessories.</p>
+    <div class="bundle-row">
+      <div class="b-item"><img src="img/cat-hats.png" alt=""></div>
+      <div class="b-plus">+</div>
+      <div class="b-item"><img src="img/cat-bags.png" alt=""></div>
+      <div class="b-plus">+</div>
+      <div class="b-item"><img src="img/cat-shoes.png" alt=""></div>
+    </div>
+    <div class="bundle-price"><del>$33.97</del>$26.97<em>SAVE 20%</em></div>
+    <button class="btn-main" style="margin-top:14px;" onclick="addBundle()">ADD BUNDLE TO CART &nbsp;🧡</button>
+  </div>
+</section>
+
+<script src="site.js"></script>
+<script>
+function scrollTo2(id) {
+  document.querySelectorAll('.ac-chip').forEach(c => c.classList.toggle('on', c.textContent.toLowerCase().startsWith(id.split('-')[0]) || (id === 'all' && c.textContent.startsWith('All'))));
+  if (id === 'all') window.scrollTo({ top: 0, behavior: 'smooth' });
+  else document.getElementById('sec-' + id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function addBundle() {
+  bubu.addToCart({ id: 'hat',   name: 'Labubu Bucket Hat',   price: 12.99, img: 'img/cat-hats.png',  color: 'Default', size: 'One', qty: 1 });
+  bubu.addToCart({ id: 'bag',   name: 'Mini Crossbody Bag',  price: 11.99, img: 'img/cat-bags.png',  color: 'Default', size: 'One', qty: 1 });
+  bubu.addToCart({ id: 'shoes', name: 'Classic Sneakers',    price:  9.99, img: 'img/cat-shoes.png', color: 'Default', size: 'One', qty: 1 });
+  bubu.toast('🎉 Bundle added! 20% off applied at checkout');
+}
+
+function render() {
+  const groups = ['hats', 'bags', 'shoes', 'glasses'];
+  groups.forEach(g => {
+    const list = bubu.products.filter(p => p.cat === g);
+    document.getElementById('grid-' + g).innerHTML = list.map(p => bubu.renderCard(p, { badge: p.isNew ? 'New' : null, badgeClass: 'new' })).join('');
+    document.getElementById('m-' + g).textContent = list.length;
+    document.getElementById('cnt-' + g).textContent = '(' + list.length + ')';
+  });
+  document.getElementById('cnt-all').textContent = '(' + bubu.products.filter(p => ['hats','bags','shoes','glasses'].includes(p.cat)).length + ')';
+  bubu.rewire();
+}
+window.addEventListener('load', render);
+</script>
+</body>
+</html>

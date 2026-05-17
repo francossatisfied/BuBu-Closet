@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BuBu Closet — Dress Your Labubu</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f3e8dc;
+  --cream2: #faf5f0;
+  --ann: #bfa082;
+  --coral: #c4694f;
+  --coral-h: #ad5a41;
+  --brown: #2c1a0e;
+  --brown2: #6b4535;
+  --brown3: #9a7060;
+  --gold: #e8a820;
+  --pink: #f4c5b5;
+  --border: #e0cfbf;
+  --circ: #ede4da;
+  --white: #ffffff;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Nunito', sans-serif; background: var(--white); color: var(--brown); }
+a { text-decoration: none; color: inherit; }
+
+/* ─── ANNOUNCEMENT BAR ─── */
+.ann {
+  background: var(--ann);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 48px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ann-l { display: flex; align-items: center; gap: 5px; }
+.ann-r { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+.ann-r svg { width: 13px; height: 13px; }
+
+/* ─── HEADER ─── */
+.hdr {
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 48px;
+  border-bottom: 1px solid var(--border);
+}
+.logo { line-height: 1.1; }
+.logo-a { font-size: 26px; font-weight: 900; letter-spacing: -0.01em; display: block; }
+.logo-b { font-size: 9px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--brown2); }
+nav { display: flex; gap: 26px; align-items: center; }
+nav a { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; position: relative; padding-bottom: 2px; }
+nav a.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: var(--coral); border-radius: 1px; }
+.hdr-icons { display: flex; gap: 18px; align-items: center; }
+.hdr-icons svg { width: 21px; height: 21px; stroke: var(--brown); fill: none; stroke-width: 1.8; cursor: pointer; transition: opacity .2s; }
+.hdr-icons svg:hover { opacity: .6; }
+.cart-w { position: relative; }
+.cart-dot { position: absolute; top: -5px; right: -5px; width: 15px; height: 15px; border-radius: 50%; background: var(--coral); color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--cream);
+  display: flex;
+  align-items: stretch;
+  min-height: 500px;
+  overflow: hidden;
+  position: relative;
+}
+.hero-txt {
+  flex: 0 0 41%;
+  padding: 60px 36px 60px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+}
+.badge-arr {
+  display: inline-flex;
+  align-items: center;
+  background: var(--pink);
+  color: var(--brown);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  padding: 6px 16px;
+  border-radius: 50px;
+  width: fit-content;
+}
+.hero-h {
+  font-size: clamp(42px, 5.2vw, 68px);
+  font-weight: 900;
+  line-height: 0.94;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--brown);
+}
+.hero-p { font-size: 15px; color: var(--brown2); line-height: 1.6; }
+.hero-p em { color: var(--coral); font-style: normal; }
+.btn-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 14px 26px;
+  border-radius: 50px;
+  width: fit-content;
+  border: none;
+  cursor: pointer;
+  font-family: 'Nunito', sans-serif;
+  transition: background .2s;
+}
+.btn-main:hover { background: var(--coral-h); }
+.hero-chars {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-right: 40px;
+  padding-bottom: 0;
+}
+.sp { position: absolute; pointer-events: none; }
+
+/* ─── CATEGORIES ─── */
+.cats {
+  background: var(--white);
+  padding: 44px 80px 40px;
+}
+.cats-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 8px;
+}
+.cat { display: flex; flex-direction: column; align-items: center; gap: 11px; cursor: pointer; }
+.cat-circ {
+  width: 115px; height: 115px;
+  border-radius: 50%;
+  background: var(--circ);
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform .2s;
+}
+.cat:hover .cat-circ { transform: scale(1.05); }
+.cat-new {
+  position: absolute; top: 8px; right: 8px;
+  background: var(--coral); color: #fff;
+  font-size: 9px; font-weight: 700; letter-spacing: .05em;
+  padding: 2px 7px; border-radius: 50px;
+}
+.cat-lbl {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brown);
+  text-align: center;
+}
+
+/* ─── FEATURES ─── */
+.feats {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 22px 80px;
+  gap: 0;
+}
+.feat {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 0 22px;
+  border-right: 1px solid var(--border);
+}
+.feat:first-child { padding-left: 0; }
+.feat:last-child { border-right: none; padding-right: 0; }
+.feat-ico svg { width: 36px; height: 36px; stroke: var(--coral); fill: none; stroke-width: 1.5; flex-shrink: 0; }
+.feat-t strong { display: block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--brown); }
+.feat-t span { display: block; font-size: 11px; color: var(--brown3); margin-top: 2px; }
+
+/* ─── BEST SELLERS ─── */
+.bs { padding: 52px 80px; background: var(--cream2); }
+.sec-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+.sec-ttl { font-size: 22px; font-weight: 900; text-transform: uppercase; letter-spacing: .03em; display: flex; align-items: center; gap: 8px; }
+.view-all { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--coral); text-transform: uppercase; display: flex; align-items: center; gap: 3px; }
+.pg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.pc {
+  background: var(--white);
+  border-radius: 14px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.pc:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(44,26,14,.1); }
+.pc-img {
+  position: relative;
+  background: var(--cream);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.pc-badge {
+  position: absolute; top: 10px; left: 10px;
+  padding: 3px 10px; border-radius: 50px;
+  font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+  background: var(--coral); color: #fff;
+}
+.pc-body { padding: 12px 14px 14px; }
+.pc-name { font-size: 13.5px; font-weight: 700; color: var(--brown); margin-bottom: 3px; }
+.pc-price { font-size: 14.5px; font-weight: 800; color: var(--brown); margin-bottom: 10px; }
+.pc-ft { display: flex; justify-content: space-between; align-items: center; }
+.swatches { display: flex; gap: 4px; }
+.sw { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,.1); }
+.btn-cart {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--circ); border: none;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .2s;
+}
+.btn-cart:hover { background: var(--coral); }
+.btn-cart:hover svg { stroke: #fff; }
+.btn-cart svg { width: 15px; height: 15px; stroke: var(--brown2); fill: none; stroke-width: 1.8; }
+
+/* ─── MIX & MATCH ─── */
+.mm {
+  background: #2c1f14;
+  padding: 52px 80px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-height: 270px;
+  position: relative;
+  overflow: hidden;
+}
+.mm-txt { flex: 0 0 320px; z-index: 2; position: relative; }
+.mm-h { font-size: clamp(26px, 3vw, 42px); font-weight: 900; text-transform: uppercase; color: #fff; line-height: 1; margin-bottom: 12px; }
+.mm-p { font-size: 13px; color: #c0a890; margin-bottom: 22px; line-height: 1.5; }
+.mm-p em { color: #d4907a; font-style: normal; }
+.btn-mm {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--coral); color: #fff;
+  font-size: 13px; font-weight: 700; font-family: 'Nunito', sans-serif;
+  padding: 12px 24px; border-radius: 50px; border: none; cursor: pointer;
+  transition: background .2s;
+}
+.btn-mm:hover { background: var(--coral-h); }
+.mm-right { position: absolute; right: 60px; bottom: 0; display: flex; align-items: flex-end; gap: 10px; height: 270px; }
+</style>
+</head>
+<body data-screen-label="Home">
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann">
+  <div class="ann-l">🧡 <strong>FREE SHIPPING</strong>&nbsp;on orders over $49</div>
+  <div class="ann-r">
+    <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    Worldwide Shipping &nbsp;&#8964;
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <a href="index.html" class="logo" style="display:flex;align-items:center;">
+    <img src="img/logo-full.png" alt="BuBu Closet" style="height:58px;width:auto;object-fit:contain;">
+  </a>
+  <nav>
+    <a href="index.html" class="on">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="new-in.html">New In</a>
+    <a href="best-sellers.html">Best Sellers</a>
+    <a href="accessories.html">Accessories</a>
+    <a href="about.html">About Us</a>
+  </nav>
+  <div class="hdr-icons">
+    <svg data-action="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <svg data-action="account" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <div class="cart-w" data-action="cart" style="cursor:pointer;">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="cart-dot" data-cart-count>0</div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <!-- Sparkle decorations -->
+  <svg class="sp" style="top:38px;left:370px;" width="22" height="22" viewBox="0 0 22 22"><path d="M11 1l1.4 7.6L20 11l-7.6 1.4L11 21l-1.4-7.6L2 11l7.6-1.4z" fill="white"/></svg>
+  <svg class="sp" style="top:90px;left:330px;" width="12" height="12" viewBox="0 0 22 22"><path d="M11 1l1.4 7.6L20 11l-7.6 1.4L11 21l-1.4-7.6L2 11l7.6-1.4z" fill="white" opacity=".6"/></svg>
+  <svg class="sp" style="bottom:100px;left:375px;" width="10" height="10" viewBox="0 0 22 22"><path d="M11 1l1.4 7.6L20 11l-7.6 1.4L11 21l-1.4-7.6L2 11l7.6-1.4z" fill="white" opacity=".5"/></svg>
+  <svg class="sp" style="top:55px;right:200px;" width="32" height="32" viewBox="0 0 30 30"><path d="M15 3l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="none" stroke="#e8b840" stroke-width="1.5"/></svg>
+  <svg class="sp" style="bottom:55px;right:130px;" width="40" height="40" viewBox="0 0 30 30"><path d="M15 3l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="none" stroke="#e8b840" stroke-width="1.5"/></svg>
+  <svg class="sp" style="top:100px;right:90px;" width="18" height="18" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="#f0b8a8" stroke-width="1.5"/></svg>
+  <svg class="sp" style="bottom:120px;right:68px;" width="14" height="14" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="#f0b8a8" stroke-width="1.5"/></svg>
+
+  <div class="hero-txt">
+    <span class="badge-arr">NEW ARRIVALS</span>
+    <h1 class="hero-h">Dress Your<br>Labubu</h1>
+    <p class="hero-p">Adorable outfits for your<br>favorite <em>little troublemaker.</em></p>
+    <a href="product.html" class="btn-main">SHOP NOW &nbsp;→</a>
+  </div>
+
+  <!-- Hero Characters -->
+    <img src="img/hero-chars.png" alt="Labubu characters" style="height:480px;width:auto;display:block;margin-bottom:-2px;object-fit:contain;align-self:flex-end;">
+</section>
+
+<!-- CATEGORIES -->
+<section class="cats">
+  <div class="cats-row">
+
+    <!-- Tops -->
+    <div class="cat" onclick="location.href='product.html'">
+      <div class="cat-circ">
+        <img src="img/cat-tops.png" alt="Tops" style="width:115px;height:115px;object-fit:cover;">
+      </div>
+      <span class="cat-lbl">Tops</span>
+    </div>
+
+    <!-- Bottoms -->
+    <div class="cat" onclick="location.href='product.html'">
+      <div class="cat-circ">
+        <img src="img/cat-bottoms.png" alt="Bottoms" style="width:115px;height:115px;object-fit:cover;">
+      </div>
+      <span class="cat-lbl">Bottoms</span>
+    </div>
+
+    <!-- Hats -->
+    <div class="cat" onclick="location.href='product.html'">
+      <div class="cat-circ">
+        <img src="img/cat-hats.png" alt="Hats & Headwear" style="width:115px;height:115px;object-fit:cover;">
+      </div>
+      <span class="cat-lbl">Hats &amp; Headwear</span>
+    </div>
+
+    <!-- Bags -->
+    <div class="cat" onclick="location.href='product.html'">
+      <div class="cat-circ">
+        <img src="img/cat-bags.png" alt="Bags & Accessories" style="width:115px;height:115px;object-fit:cover;">
+      </div>
+      <span class="cat-lbl">Bags &amp; Accessories</span>
+    </div>
+
+    <!-- Shoes -->
+    <div class="cat" onclick="location.href='product.html'">
+      <div class="cat-circ">
+        <img src="img/cat-shoes.png" alt="Shoes" style="width:115px;height:115px;object-fit:cover;">
+      </div>
+      <span class="cat-lbl">Shoes</span>
+    </div>
+
+    <!-- More New In -->
+    <div class="cat" onclick="location.href='product.html'">
+      <div class="cat-circ">
+        <div class="cat-new">NEW</div>
+        <img src="img/cat-glasses.png" alt="Glasses" style="width:115px;height:115px;object-fit:cover;">
+      </div>
+      <span class="cat-lbl">More New In</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="feats">
+  <div class="feat">
+    <div class="feat-ico">
+      <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    </div>
+    <div class="feat-t"><strong>Free Shipping</strong><span>On orders over $49</span></div>
+  </div>
+  <div class="feat">
+    <div class="feat-ico">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+    </div>
+    <div class="feat-t"><strong>Secure Payment</strong><span>100% secure checkout</span></div>
+  </div>
+  <div class="feat">
+    <div class="feat-ico">
+      <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+    </div>
+    <div class="feat-t"><strong>Premium Quality</strong><span>Made with love for Labubu</span></div>
+  </div>
+  <div class="feat">
+    <div class="feat-ico">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+    </div>
+    <div class="feat-t"><strong>Happy Customer</strong><span>Join 10,000+ Labubu lovers</span></div>
+  </div>
+</div>
+
+<!-- BEST SELLERS -->
+<section class="bs">
+  <div class="sec-hdr">
+    <h2 class="sec-ttl">Best Sellers <span class="hrt" style="color:var(--coral);">♡</span></h2>
+    <a href="product.html" class="view-all">View All &nbsp;→</a>
+  </div>
+  <div class="pg">
+
+    <!-- Card 1 -->
+    <a href="product.html" class="pc">
+      <div class="pc-img">
+        <span class="pc-badge">Best Seller</span>
+        <img src="img/card-denim.png" alt="Denim Overall Set" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="pc-body">
+        <div class="pc-name">Denim Overall Set</div>
+        <div class="pc-price">$24.99</div>
+        <div class="pc-ft">
+          <div class="swatches">
+            <div class="sw" style="background:#2a4a80;"></div>
+            <div class="sw" style="background:#6a6a72;"></div>
+            <div class="sw" style="background:#f0e8d8;"></div>
+          </div>
+          <button class="btn-cart" data-add="denim" title="Add to cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 2 -->
+    <a href="product.html" class="pc">
+      <div class="pc-img">
+        <span class="pc-badge">New</span>
+        <img src="img/card-hoodie.png" alt="Fluffy Bunny Hoodie" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="pc-body">
+        <div class="pc-name">Fluffy Bunny Hoodie</div>
+        <div class="pc-price">$22.99</div>
+        <div class="pc-ft">
+          <div class="swatches">
+            <div class="sw" style="background:#f4c5b5;"></div>
+            <div class="sw" style="background:#f0e8d8;"></div>
+            <div class="sw" style="background:#5a3820;"></div>
+          </div>
+          <button class="btn-cart" data-add="hoodie" title="Add to cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 3 -->
+    <a href="#" class="pc">
+      <div class="pc-img">
+        <span class="pc-badge">Best Seller</span>
+        <img src="img/card-sweater.png" alt="Cozy Sweater Set" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="pc-body">
+        <div class="pc-name">Cozy Sweater Set</div>
+        <div class="pc-price">$23.99</div>
+        <div class="pc-ft">
+          <div class="swatches">
+            <div class="sw" style="background:#5a3820;"></div>
+            <div class="sw" style="background:#dfc298;"></div>
+            <div class="sw" style="background:#f8f0e4;"></div>
+          </div>
+          <button class="btn-cart" data-add="sweater" title="Add to cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+        </div>
+      </div>
+    </a>
+
+    <!-- Card 4 -->
+    <a href="#" class="pc">
+      <div class="pc-img">
+        <span class="pc-badge">New</span>
+        <img src="img/card-casual.png" alt="Casual Day Outfit" style="width:100%;height:100%;object-fit:cover;">
+      </div>
+      <div class="pc-body">
+        <div class="pc-name">Casual Day Outfit</div>
+        <div class="pc-price">$21.99</div>
+        <div class="pc-ft">
+          <div class="swatches">
+            <div class="sw" style="background:#2a4a80;"></div>
+            <div class="sw" style="background:#4a8878;"></div>
+            <div class="sw" style="background:#e8d8c8;"></div>
+            <div class="sw" style="background:#6a6a72;"></div>
+          </div>
+          <button class="btn-cart" data-add="casual" title="Add to cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+        </div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- MIX & MATCH -->
+<section class="mm">
+  <!-- Deco sparkles -->
+  <svg style="position:absolute;top:30px;left:360px;" width="24" height="24" viewBox="0 0 22 22"><path d="M11 1l1.4 7.6L20 11l-7.6 1.4L11 21l-1.4-7.6L2 11l7.6-1.4z" fill="#e8b840" opacity=".6"/></svg>
+  <svg style="position:absolute;top:60px;left:400px;" width="13" height="13" viewBox="0 0 22 22"><path d="M11 1l1.4 7.6L20 11l-7.6 1.4L11 21l-1.4-7.6L2 11l7.6-1.4z" fill="#e8b840" opacity=".4"/></svg>
+  <svg style="position:absolute;bottom:50px;left:350px;" width="16" height="16" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="#c4694f" stroke-width="1.5"/></svg>
+  <svg style="position:absolute;top:40px;right:20px;" width="16" height="16" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="#c4694f" stroke-width="1.5" opacity=".5"/></svg>
+
+  <div class="mm-txt">
+    <h2 class="mm-h">Mix, Match &amp;<br>Make It Yours</h2>
+    <p class="mm-p">Thousands of cute combinations<br>for your one and only <em>Labubu.</em></p>
+    <button class="btn-mm" onclick="location.href='product.html'">SHOP NOW</button>
+  </div>
+
+  <!-- Clothing items displayed on right -->
+  <div class="mm-right">
+    <img src="img/mm-right.png" alt="Mix & Match outfits" style="height:220px;width:auto;object-fit:contain;">
+  </div>
+</section>
+
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluffy Bunny Hoodie — BuBu Closet</title>
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f3e8dc;
+  --cream2: #faf5f0;
+  --ann: #bfa082;
+  --coral: #c4694f;
+  --coral-h: #ad5a41;
+  --brown: #2c1a0e;
+  --brown2: #6b4535;
+  --brown3: #9a7060;
+  --gold: #e8a820;
+  --pink: #f4c5b5;
+  --border: #e0cfbf;
+  --circ: #ede4da;
+  --white: #ffffff;
+  --green: #4a9060;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Nunito', sans-serif; background: var(--white); color: var(--brown); }
+a { text-decoration: none; color: inherit; }
+
+/* ─── ANNOUNCEMENT BAR ─── */
+.ann { background: var(--ann); display: flex; justify-content: space-between; align-items: center; padding: 8px 48px; font-size: 12.5px; font-weight: 600; }
+.ann-l { display: flex; align-items: center; gap: 5px; }
+.ann-r { display: flex; align-items: center; gap: 5px; font-size: 12px; }
+
+/* ─── HEADER ─── */
+.hdr { background: var(--white); display: flex; align-items: center; justify-content: space-between; padding: 15px 48px; border-bottom: 1px solid var(--border); }
+.logo { line-height: 1.1; }
+.logo-a { font-size: 26px; font-weight: 900; letter-spacing: -0.01em; display: block; }
+.logo-b { font-size: 9px; font-weight: 700; letter-spacing: 0.32em; text-transform: uppercase; color: var(--brown2); }
+nav { display: flex; gap: 26px; align-items: center; }
+nav a { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; position: relative; padding-bottom: 2px; }
+nav a.on::after { content: ''; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: var(--coral); border-radius: 1px; }
+.hdr-icons { display: flex; gap: 18px; align-items: center; }
+.hdr-icons svg { width: 21px; height: 21px; stroke: var(--brown); fill: none; stroke-width: 1.8; cursor: pointer; transition: opacity .2s; }
+.hdr-icons svg:hover { opacity: .6; }
+.cart-w { position: relative; }
+.cart-dot { position: absolute; top: -5px; right: -5px; width: 15px; height: 15px; border-radius: 50%; background: var(--coral); color: #fff; font-size: 9px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+
+/* ─── BREADCRUMB ─── */
+.breadcrumb { padding: 14px 48px; font-size: 12.5px; color: var(--brown3); display: flex; align-items: center; gap: 6px; }
+.breadcrumb a { color: var(--brown3); transition: color .2s; }
+.breadcrumb a:hover { color: var(--brown); }
+.breadcrumb .sep { font-size: 11px; opacity: .5; }
+
+/* ─── PRODUCT MAIN ─── */
+.product-main { display: flex; gap: 48px; padding: 0 48px 56px; max-width: 1280px; margin: 0 auto; }
+
+/* Gallery */
+.gallery { flex: 0 0 480px; }
+.main-img-wrap {
+  position: relative;
+  background: var(--cream);
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.main-img-wrap .deco { position: absolute; pointer-events: none; }
+.zoom-btn {
+  position: absolute; bottom: 14px; left: 14px;
+  width: 34px; height: 34px;
+  background: rgba(255,255,255,.8);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.zoom-btn svg { width: 16px; height: 16px; stroke: var(--brown2); fill: none; stroke-width: 1.8; }
+.thumbnails { display: flex; gap: 10px; align-items: center; }
+.thumb-arr {
+  width: 28px; height: 28px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0;
+  transition: background .2s;
+}
+.thumb-arr:hover { background: var(--circ); }
+.thumb-arr svg { width: 12px; height: 12px; stroke: var(--brown2); fill: none; stroke-width: 2; }
+.thumbs-row { display: flex; gap: 8px; flex: 1; overflow: hidden; }
+.thumb {
+  width: 80px; height: 80px; flex-shrink: 0;
+  border-radius: 10px;
+  background: var(--cream);
+  border: 2px solid transparent;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.thumb.active { border-color: var(--coral); }
+.thumb:hover:not(.active) { border-color: var(--border); }
+
+/* Product Info */
+.product-info { flex: 1; padding-top: 4px; }
+.badge-new-prod {
+  display: inline-flex; align-items: center;
+  background: var(--coral); color: #fff;
+  font-size: 10.5px; font-weight: 700; letter-spacing: .06em;
+  padding: 4px 12px; border-radius: 50px;
+  margin-bottom: 10px;
+}
+.prod-title { font-size: 26px; font-weight: 900; color: var(--brown); line-height: 1.1; margin-bottom: 4px; }
+.prod-sub { font-size: 13.5px; color: var(--brown3); margin-bottom: 10px; }
+.rating-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.stars { display: flex; gap: 1px; }
+.star { color: var(--gold); font-size: 16px; }
+.star-half { position: relative; display: inline-block; color: #ddd; font-size: 16px; }
+.star-half::before { content: '★'; color: var(--gold); position: absolute; overflow: hidden; width: 50%; }
+.rating-num { font-size: 13px; font-weight: 700; color: var(--brown); }
+.rating-count { font-size: 13px; color: var(--brown3); text-decoration: underline; cursor: pointer; }
+.price-big { font-size: 28px; font-weight: 900; color: var(--brown); margin-bottom: 6px; }
+.klarna-row { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--brown2); margin-bottom: 20px; }
+.klarna-badge { background: #ffb3c7; color: #1a0a0e; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; letter-spacing: .02em; }
+.klarna-info { width: 16px; height: 16px; border: 1.5px solid var(--border); border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; cursor: pointer; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+/* Color + Size */
+.opt-label { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--brown); margin-bottom: 9px; }
+.opt-label span { font-weight: 400; color: var(--brown2); }
+.color-swatches { display: flex; gap: 10px; margin-bottom: 18px; }
+.csw {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 2.5px solid transparent;
+  cursor: pointer; transition: border-color .15s;
+  position: relative;
+}
+.csw.sel { border-color: var(--brown); }
+.csw::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; border: 2px solid white; }
+.size-btns { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.size-btn {
+  padding: 8px 18px; border-radius: 50px;
+  border: 1.5px solid var(--border);
+  font-size: 13px; font-weight: 600; color: var(--brown);
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer; background: var(--white);
+  transition: border-color .2s, background .2s;
+}
+.size-btn.sel { border-color: var(--brown); background: var(--cream); }
+.size-info { display: inline-flex; width: 18px; height: 18px; border: 1.5px solid var(--border); border-radius: 50%; align-items: center; justify-content: center; font-size: 10px; cursor: pointer; color: var(--brown3); }
+
+/* Stock */
+.stock-row { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--brown); margin-bottom: 20px; }
+.stock-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+
+/* Qty + Buttons */
+.qty-add { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.qty {
+  display: flex; align-items: center;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  overflow: hidden;
+  height: 50px;
+  flex-shrink: 0;
+}
+.qty button {
+  width: 44px; height: 100%;
+  border: none; background: transparent;
+  font-size: 18px; cursor: pointer; color: var(--brown);
+  font-family: 'Nunito', sans-serif;
+  transition: background .15s;
+  display: flex; align-items: center; justify-content: center;
+}
+.qty button:hover { background: var(--circ); }
+.qty span { min-width: 36px; text-align: center; font-size: 15px; font-weight: 700; }
+.btn-atc {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--coral); color: #fff;
+  border: none; border-radius: 50px;
+  height: 50px;
+  font-size: 14.5px; font-weight: 700; letter-spacing: .04em;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer; transition: background .2s;
+}
+.btn-atc:hover { background: var(--coral-h); }
+.btn-atc svg { width: 18px; height: 18px; stroke: #fff; fill: none; stroke-width: 2; }
+.btn-paypal {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: #ffc439; color: #1a1a1a;
+  border: none; border-radius: 50px;
+  height: 50px;
+  font-size: 14px; font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer; margin-bottom: 10px;
+  transition: background .2s;
+}
+.btn-paypal:hover { background: #f0b825; }
+.paypal-logo { font-style: italic; font-weight: 900; }
+.paypal-logo .pp { color: #003087; }
+.paypal-logo .al { color: #009cde; }
+.btn-wishlist {
+  width: 100%;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  background: transparent; color: var(--brown);
+  border: none; height: 36px;
+  font-size: 13px; font-weight: 600;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer; margin-bottom: 18px;
+}
+.btn-wishlist svg { width: 16px; height: 16px; stroke: var(--brown); fill: none; stroke-width: 1.8; }
+
+/* Mini features */
+.mini-feats { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; border-top: 1px solid var(--border); padding-top: 18px; }
+.mf { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; }
+.mf svg { width: 28px; height: 28px; stroke: var(--coral); fill: none; stroke-width: 1.5; }
+.mf strong { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; color: var(--brown); }
+.mf span { font-size: 10px; color: var(--brown3); }
+
+/* ─── PRODUCT DETAILS + SIZE GUIDE ─── */
+.pd-wrap { display: flex; gap: 0; padding: 0 48px 0; max-width: 1280px; margin: 0 auto; border-top: 1px solid var(--border); }
+.pd-left { flex: 1; padding: 40px 40px 40px 0; border-right: 1px solid var(--border); }
+.pd-right { flex: 0 0 380px; padding: 40px 0 40px 40px; }
+.pd-title { font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; color: var(--brown); display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+.pd-title .hrt { color: var(--coral); font-size: 13px; }
+.pd-desc { font-size: 13.5px; color: var(--brown2); line-height: 1.65; margin-bottom: 16px; }
+.pd-checks { display: flex; flex-direction: column; gap: 8px; }
+.pd-check { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--brown2); }
+.pd-check svg { width: 16px; height: 16px; stroke: var(--green); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+/* Size guide */
+.sg-desc { font-size: 13px; color: var(--brown2); margin-bottom: 14px; }
+.sg-table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 12.5px; }
+.sg-table th { background: var(--circ); padding: 8px 12px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brown3); }
+.sg-table td { padding: 10px 12px; border-top: 1px solid var(--border); color: var(--brown2); }
+.sg-table td:first-child { font-weight: 700; color: var(--brown); }
+.sg-note { font-size: 12px; color: var(--brown3); margin-top: 8px; font-style: italic; }
+.sg-img { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+/* ─── ACCORDION ─── */
+.accordion { max-width: 1280px; margin: 0 auto; padding: 0 48px; border-top: 1px solid var(--border); }
+.acc-item { border-bottom: 1px solid var(--border); }
+.acc-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 0;
+  font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+  cursor: pointer; user-select: none;
+}
+.acc-head svg { width: 16px; height: 16px; stroke: var(--brown3); fill: none; stroke-width: 2; transition: transform .3s; }
+.acc-head.open svg { transform: rotate(180deg); }
+.acc-body { display: none; padding: 0 0 18px; font-size: 13.5px; color: var(--brown2); line-height: 1.65; }
+.acc-body.open { display: block; }
+
+/* ─── REVIEWS ─── */
+.reviews { padding: 52px 48px; background: var(--cream2); max-width: 100%; }
+.rev-title { font-size: 18px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; display: flex; align-items: center; gap: 8px; margin-bottom: 28px; }
+.rev-overview { display: flex; gap: 48px; align-items: flex-start; }
+.rev-score { flex: 0 0 auto; }
+.score-big { font-size: 56px; font-weight: 900; color: var(--brown); line-height: 1; }
+.rev-stars { display: flex; gap: 2px; margin: 6px 0 4px; }
+.rev-stars .star { font-size: 20px; }
+.rev-stars .star-half::before { font-size: 20px; }
+.rev-count { font-size: 12px; color: var(--brown3); }
+.rev-bars { flex: 0 0 220px; display: flex; flex-direction: column; gap: 5px; }
+.rev-bar-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--brown3); }
+.bar-outer { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.bar-fill { height: 100%; background: var(--gold); border-radius: 3px; }
+.bar-num { min-width: 20px; text-align: right; font-size: 11px; }
+.rev-cards { flex: 1; display: flex; gap: 16px; overflow: hidden; position: relative; }
+.rev-card {
+  flex: 1; background: var(--white); border-radius: 12px;
+  padding: 18px; border: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 8px;
+}
+.rc-stars { display: flex; gap: 1px; }
+.rc-stars span { font-size: 14px; color: var(--gold); }
+.rc-text { font-size: 13px; color: var(--brown2); line-height: 1.5; flex: 1; }
+.rc-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rc-name { font-size: 12px; font-weight: 700; color: var(--brown3); }
+.rc-photo {
+  width: 50px; height: 50px; border-radius: 8px;
+  background: var(--cream); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.rev-arr { position: absolute; right: -10px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.rev-arr svg { width: 12px; height: 12px; stroke: var(--brown2); fill: none; stroke-width: 2; }
+
+/* ─── YOU MAY ALSO LOVE ─── */
+.ymyl { padding: 52px 48px; }
+.ymyl-hdr { display: flex; align-items: center; gap: 8px; margin-bottom: 24px; }
+.ymyl-title { font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em; }
+.ymyl-row-wrap { position: relative; }
+.ymyl-arr {
+  position: absolute; top: 50%; transform: translateY(-60%);
+  width: 36px; height: 36px;
+  border: 1px solid var(--border); border-radius: 50%;
+  background: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; z-index: 2;
+  transition: background .2s;
+}
+.ymyl-arr:hover { background: var(--circ); }
+.ymyl-arr svg { width: 14px; height: 14px; stroke: var(--brown); fill: none; stroke-width: 2; }
+.ymyl-arr.prev { left: -18px; }
+.ymyl-arr.next { right: -18px; }
+.ymyl-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; }
+.pc { background: var(--white); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform .2s, box-shadow .2s; display: block; }
+.pc:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(44,26,14,.1); }
+.pc-img { position: relative; background: var(--cream); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.pc-badge { position: absolute; top: 10px; left: 10px; padding: 3px 10px; border-radius: 50px; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; background: var(--coral); color: #fff; }
+.pc-body { padding: 12px 14px 14px; }
+.pc-name { font-size: 13.5px; font-weight: 700; color: var(--brown); margin-bottom: 3px; }
+.pc-price { font-size: 14.5px; font-weight: 800; color: var(--brown); margin-bottom: 10px; }
+.pc-ft { display: flex; justify-content: space-between; align-items: center; }
+.swatches { display: flex; gap: 4px; }
+.sw { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid rgba(0,0,0,.1); }
+.btn-cart { width: 34px; height: 34px; border-radius: 50%; background: var(--circ); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s; }
+.btn-cart:hover { background: var(--coral); }
+.btn-cart:hover svg { stroke: #fff; }
+.btn-cart svg { width: 15px; height: 15px; stroke: var(--brown2); fill: none; stroke-width: 1.8; }
+</style>
+</head>
+<body data-screen-label="Product">
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann">
+  <div class="ann-l">🧡 <strong>FREE SHIPPING</strong>&nbsp;on orders over $49</div>
+  <div class="ann-r">
+    <svg width="13" height="13" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    Worldwide Shipping &nbsp;&#8964;
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <a href="index.html" class="logo" style="display:flex;align-items:center;">
+    <img src="img/logo-full.png" alt="BuBu Closet" style="height:58px;width:auto;object-fit:contain;">
+  </a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="#" class="on">Shop</a>
+    <a href="new-in.html">New In</a>
+    <a href="best-sellers.html">Best Sellers</a>
+    <a href="accessories.html">Accessories</a>
+    <a href="about.html">About Us</a>
+  </nav>
+  <div class="hdr-icons">
+    <svg data-action="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <svg data-action="account" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <div class="cart-w" data-action="cart" style="cursor:pointer;">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      <div class="cart-dot" data-cart-count>0</div>
+    </div>
+  </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="index.html">Home</a>
+  <span class="sep">›</span>
+  <a href="product.html">Shop</a>
+  <span class="sep">›</span>
+  <a href="product.html">Tops</a>
+  <span class="sep">›</span>
+  <span style="color:var(--brown);font-weight:600;">Fluffy Bunny Hoodie</span>
+</div>
+
+<!-- PRODUCT MAIN -->
+<div class="product-main">
+
+  <!-- Gallery -->
+  <div class="gallery">
+    <div class="main-img-wrap" id="mainImg">
+      <!-- Decorative sparkles -->
+      <svg class="deco" style="top:22px;left:22px;" width="20" height="20" viewBox="0 0 22 22"><path d="M11 1l1.4 7.6L20 11l-7.6 1.4L11 21l-1.4-7.6L2 11l7.6-1.4z" fill="white" opacity=".8"/></svg>
+      <svg class="deco" style="top:50px;left:40px;" width="11" height="11" viewBox="0 0 22 22"><path d="M11 1l1.4 7.6L20 11l-7.6 1.4L11 21l-1.4-7.6L2 11l7.6-1.4z" fill="white" opacity=".5"/></svg>
+      <svg class="deco" style="top:30px;right:40px;" width="28" height="28" viewBox="0 0 30 30"><path d="M15 3l3 9h9l-7 5 3 9-8-6-8 6 3-9-7-5h9z" fill="none" stroke="#e8b840" stroke-width="1.5"/></svg>
+      <svg class="deco" style="bottom:40px;right:30px;" width="16" height="16" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="#f4c5b5" stroke-width="1.5"/></svg>
+      <svg class="deco" style="bottom:70px;left:28px;" width="22" height="22" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" fill="none" stroke="#f4c5b5" stroke-width="1.5"/></svg>
+
+      <!-- Main product image -->
+      <img src="img/card-hoodie.png" alt="Fluffy Bunny Hoodie" style="height:380px;width:auto;object-fit:contain;">
+
+      <div class="zoom-btn">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      </div>
+    </div>
+
+    <!-- Thumbnails -->
+    <div class="thumbnails">
+      <div class="thumb-arr"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+      <div class="thumbs-row">
+        <div class="thumb active" onclick="setThumb(this)">
+          <svg viewBox="0 0 80 80" fill="none" style="width:60px;height:60px;">
+            <ellipse cx="40" cy="20" rx="28" ry="16" fill="#f6f0e8"/>
+            <circle cx="40" cy="10" r="9" fill="#faf6f0"/>
+            <ellipse cx="40" cy="50" rx="22" ry="20" fill="#f0d8b8"/>
+            <ellipse cx="29" cy="47" rx="5" ry="6" fill="#180802"/>
+            <ellipse cx="51" cy="47" rx="5" ry="6" fill="#180802"/>
+            <ellipse cx="40" cy="58" rx="10" ry="7" fill="#dfc298"/>
+          </svg>
+        </div>
+        <div class="thumb" onclick="setThumb(this)">
+          <svg viewBox="0 0 80 80" fill="none" style="width:60px;height:60px;">
+            <ellipse cx="40" cy="22" rx="26" ry="15" fill="#ede6d8"/>
+            <ellipse cx="40" cy="50" rx="22" ry="20" fill="#f0d8b8"/>
+            <ellipse cx="40" cy="60" rx="16" ry="12" fill="#dfc298"/>
+            <path d="M30 62 Q40 70 50 62" stroke="#c8a870" stroke-width="1.5" fill="none"/>
+          </svg>
+        </div>
+        <div class="thumb" onclick="setThumb(this)">
+          <svg viewBox="0 0 80 80" fill="none" style="width:60px;height:60px;">
+            <rect x="16" y="30" width="48" height="42" rx="8" fill="#dfc298"/>
+            <rect x="25" y="26" width="30" height="14" rx="6" fill="#c8a870" opacity=".7"/>
+            <circle cx="40" cy="54" r="8" fill="#c8a870" opacity=".4"/>
+            <rect x="30" y="42" width="20" height="22" rx="5" fill="#b89850" opacity=".5"/>
+          </svg>
+        </div>
+        <div class="thumb" onclick="setThumb(this)">
+          <svg viewBox="0 0 80 80" fill="none" style="width:60px;height:60px;">
+            <rect x="16" y="28" width="48" height="44" rx="8" fill="#dfc298"/>
+            <rect x="24" y="24" width="32" height="10" rx="5" fill="#e0cfa8"/>
+            <rect x="28" y="44" width="24" height="20" rx="4" fill="#c8a870" opacity=".5"/>
+            <circle cx="40" cy="37" r="5" fill="#f8f0e0" opacity=".6"/>
+          </svg>
+        </div>
+        <div class="thumb" onclick="setThumb(this)">
+          <svg viewBox="0 0 80 80" fill="none" style="width:60px;height:60px;">
+            <!-- LABUBU patch close-up -->
+            <rect x="14" y="28" width="52" height="34" rx="6" fill="#dfc298"/>
+            <rect x="24" y="36" width="32" height="18" rx="4" fill="#c8a865" opacity=".9"/>
+            <text x="40" y="48" font-family="Nunito" font-weight="900" font-size="6" fill="#2c1a0e" text-anchor="middle" letter-spacing="1">LABUBU</text>
+          </svg>
+        </div>
+      </div>
+      <div class="thumb-arr"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+    </div>
+  </div>
+
+  <!-- Product Info -->
+  <div class="product-info">
+    <div class="badge-new-prod">NEW</div>
+    <h1 class="prod-title">Fluffy Bunny Hoodie</h1>
+    <p class="prod-sub">for Labubu (17cm)</p>
+
+    <div class="rating-row">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="star-half">☆</span>
+      </div>
+      <span class="rating-num">4.9</span>
+      <span class="rating-count">(128 reviews)</span>
+    </div>
+
+    <div class="price-big">$22.99</div>
+    <div class="klarna-row">
+      Pay in 4 interest-free payments of <strong>$5.74</strong> with
+      <span class="klarna-badge"><span style="font-style:italic;font-weight:900;">Klarna</span></span>
+      <span class="klarna-info">i</span>
+    </div>
+
+    <hr class="divider">
+
+    <div class="opt-label">COLOR: <span id="colorName">Cream</span></div>
+    <div class="color-swatches">
+      <div class="csw sel" style="background:#f0e8d8;" data-name="Cream" onclick="selectColor(this)"></div>
+      <div class="csw" style="background:#e8a8b8;" data-name="Pink" onclick="selectColor(this)"></div>
+      <div class="csw" style="background:#90a8b8;" data-name="Blue" onclick="selectColor(this)"></div>
+      <div class="csw" style="background:#5a3820;" data-name="Brown" onclick="selectColor(this)"></div>
+    </div>
+
+    <div class="opt-label">SIZE: <span>One Size (17cm)</span></div>
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:20px;">
+      <div class="size-btns">
+        <button class="size-btn sel">One Size (17cm)</button>
+      </div>
+      <span class="size-info">i</span>
+    </div>
+
+    <div class="stock-row">
+      <div class="stock-dot"></div>
+      In stock — Ships in 1-2 business days
+    </div>
+
+    <div class="qty-add">
+      <div class="qty">
+        <button onclick="changeQty(-1)">−</button>
+        <span id="qty">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+      <button class="btn-atc" onclick="productATC()">
+        <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        ADD TO CART
+      </button>
+    </div>
+
+    <button class="btn-paypal" onclick="productBuyNow()">
+      Buy with <span class="paypal-logo">&nbsp;<span class="pp">Pay</span><span class="al">Pal</span></span>
+    </button>
+
+    <button class="btn-wishlist" data-wish-toggle="hoodie" onclick="productWish()">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span id="wishLabel">Add to Wishlist</span> <span style="color:#9a7060;">(<span data-wish-count>0</span>)</span>
+    </button>
+
+    <div class="mini-feats">
+      <div class="mf">
+        <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <strong>Free Shipping</strong><span>On orders over $49</span>
+      </div>
+      <div class="mf">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <strong>Secure Payment</strong><span>100% secure checkout</span>
+      </div>
+      <div class="mf">
+        <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <strong>Premium Quality</strong><span>Made with love</span>
+      </div>
+      <div class="mf">
+        <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <strong>Happy Customer</strong><span>Join 10,000+ lovers</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRODUCT DETAILS + SIZE GUIDE -->
+<div class="pd-wrap">
+  <div class="pd-left">
+    <div class="pd-title">Product Details <span class="hrt">♡</span></div>
+    <p class="pd-desc">Keep your Labubu cozy and adorable with our Fluffy Bunny Hoodie! Made from ultra-soft plush fabric, this hoodie features cute bunny ears and a tiny embroidered Labubu patch.</p>
+    <div class="pd-checks">
+      <div class="pd-check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg> Designed for Labubu 17cm dolls</div>
+      <div class="pd-check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg> Ultra-soft &amp; high quality plush fabric</div>
+      <div class="pd-check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg> Easy to put on &amp; take off</div>
+      <div class="pd-check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg> Hand wash recommended</div>
+      <div class="pd-check"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg> Outfit only, doll not included</div>
+    </div>
+  </div>
+  <div class="pd-right">
+    <div class="pd-title">Size Guide <span class="hrt">♡</span></div>
+    <p class="sg-desc">This outfit is designed to fit Labubu dolls.</p>
+    <table class="sg-table">
+      <thead>
+        <tr><th>Size</th><th>Doll Height</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>One Size (17cm)</td><td>16 – 17 cm / 6.3 – 6.7 in</td></tr>
+      </tbody>
+    </table>
+    <div style="display:flex;align-items:flex-end;gap:20px;">
+      <p class="sg-note">Not sure? Labubu standing around 17cm tall fits perfectly!</p>
+      <div style="flex-shrink:0;">
+        <svg viewBox="0 0 80 120" fill="none" style="height:100px;width:auto;">
+          <!-- Simple size guide character -->
+          <line x1="72" y1="10" x2="72" y2="110" stroke="#c4694f" stroke-width="1.5" stroke-dasharray="3,2"/>
+          <line x1="68" y1="10" x2="76" y2="10" stroke="#c4694f" stroke-width="1.5"/>
+          <line x1="68" y1="110" x2="76" y2="110" stroke="#c4694f" stroke-width="1.5"/>
+          <text x="78" y="62" font-family="Nunito" font-size="9" fill="#c4694f" font-weight="700">17cm</text>
+          <!-- Character -->
+          <ellipse cx="36" cy="22" rx="22" ry="20" fill="#f6f0e8"/>
+          <circle cx="36" cy="14" r="10" fill="#faf6f0"/>
+          <ellipse cx="36" cy="52" rx="18" ry="16" fill="#f0d8b8"/>
+          <ellipse cx="26" cy="48" rx="4.5" ry="5.5" fill="#180802"/>
+          <ellipse cx="46" cy="48" rx="4.5" ry="5.5" fill="#180802"/>
+          <ellipse cx="36" cy="58" rx="8" ry="5.5" fill="#dfc298"/>
+          <rect x="22" y="68" width="28" height="36" rx="5" fill="#dfc298"/>
+          <ellipse cx="14" cy="80" rx="6" ry="14" fill="#dfc298" transform="rotate(-8 14 80)"/>
+          <ellipse cx="58" cy="80" rx="6" ry="14" fill="#dfc298" transform="rotate(8 58 80)"/>
+          <ellipse cx="28" cy="106" rx="9" ry="7" fill="#f0d8b8"/>
+          <ellipse cx="44" cy="106" rx="9" ry="7" fill="#f0d8b8"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ACCORDION -->
+<div class="accordion">
+  <div class="acc-item">
+    <div class="acc-head" onclick="toggleAcc(this)">
+      Shipping &amp; Returns
+      <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+    <div class="acc-body">
+      Free standard shipping on orders over $49. Orders ship within 1-2 business days. Returns accepted within 30 days of delivery. Items must be unused and in original packaging. Contact support@labubuclothes.com for return requests.
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOMER REVIEWS -->
+<section class="reviews">
+  <h2 class="rev-title">Customer Reviews <span style="color:var(--coral);">♡</span></h2>
+  <div class="rev-overview">
+    <div class="rev-score">
+      <div class="score-big">4.9</div>
+      <div class="rev-stars">
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        <span class="star-half">☆</span>
+      </div>
+      <div class="rev-count">Based on 128 reviews</div>
+    </div>
+    <div class="rev-bars">
+      <div class="rev-bar-row"><span>5 ☆</span><div class="bar-outer"><div class="bar-fill" style="width:90%"></div></div><span class="bar-num">115</span></div>
+      <div class="rev-bar-row"><span>4 ☆</span><div class="bar-outer"><div class="bar-fill" style="width:8%"></div></div><span class="bar-num">10</span></div>
+      <div class="rev-bar-row"><span>3 ☆</span><div class="bar-outer"><div class="bar-fill" style="width:1.5%"></div></div><span class="bar-num">2</span></div>
+      <div class="rev-bar-row"><span>2 ☆</span><div class="bar-outer"><div class="bar-fill" style="width:0.8%"></div></div><span class="bar-num">1</span></div>
+      <div class="rev-bar-row"><span>1 ☆</span><div class="bar-outer"><div class="bar-fill" style="width:0%"></div></div><span class="bar-num">0</span></div>
+    </div>
+    <div class="rev-cards" style="position:relative;">
+      <div class="rev-card">
+        <div class="rc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="rc-text">So soft and well made! It looks so cute on my Labubu 🥰</p>
+        <div class="rc-bottom">
+          <span class="rc-name">– Emily R.</span>
+          <div class="rc-photo">
+            <svg viewBox="0 0 50 50" fill="none" style="width:40px;height:40px;">
+              <ellipse cx="25" cy="16" rx="16" ry="14" fill="#f6f0e8"/>
+              <circle cx="25" cy="9" r="7" fill="#faf6f0"/>
+              <ellipse cx="25" cy="34" rx="12" ry="11" fill="#dfc298"/>
+              <ellipse cx="19" cy="31" rx="3" ry="3.5" fill="#180802"/>
+              <ellipse cx="31" cy="31" rx="3" ry="3.5" fill="#180802"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="rev-card">
+        <div class="rc-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <p class="rc-text">Perfect fit and amazing quality. Will buy again!</p>
+        <div class="rc-bottom">
+          <span class="rc-name">– Sarah L.</span>
+          <div class="rc-photo">
+            <svg viewBox="0 0 50 50" fill="none" style="width:40px;height:40px;">
+              <ellipse cx="25" cy="14" rx="16" ry="14" fill="#f3e8dc"/>
+              <ellipse cx="25" cy="34" rx="12" ry="11" fill="#4d6ea0"/>
+              <ellipse cx="19" cy="29" rx="3" ry="3.5" fill="#180802"/>
+              <ellipse cx="31" cy="29" rx="3" ry="3.5" fill="#180802"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="rev-arr">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOU MAY ALSO LOVE -->
+<section class="ymyl">
+  <div class="ymyl-hdr">
+    <h2 class="ymyl-title">You May Also Love</h2>
+    <span style="color:var(--coral);font-size:16px;">♡</span>
+  </div>
+  <div class="ymyl-row-wrap">
+    <div class="ymyl-arr prev"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></div>
+    <div class="ymyl-row">
+
+      <!-- Card 1 -->
+      <a href="#" class="pc">
+        <div class="pc-img">
+          <img src="img/card-sweater.png" alt="Cozy Sweater Set" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Cozy Sweater Set</div>
+          <div class="pc-price">$23.99</div>
+          <div class="pc-ft">
+            <div class="swatches"><div class="sw" style="background:#5a3820;"></div><div class="sw" style="background:#dfc298;"></div><div class="sw" style="background:#f8f0e4;"></div></div>
+            <button class="btn-cart" data-add="sweater" title="Add to cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="#" class="pc">
+        <div class="pc-img">
+          <img src="img/card-casual.png" alt="Casual Day Outfit" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Casual Day Outfit</div>
+          <div class="pc-price">$21.99</div>
+          <div class="pc-ft">
+            <div class="swatches"><div class="sw" style="background:#2a4a80;"></div><div class="sw" style="background:#4a8878;"></div><div class="sw" style="background:#e8d8c8;"></div></div>
+            <button class="btn-cart" data-add="casual" title="Add to cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 3 (Best Seller) -->
+      <a href="#" class="pc">
+        <div class="pc-img">
+          <span class="pc-badge">Best Seller</span>
+          <img src="img/card-hoodie.png" alt="Pink Overalls" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Pink Overalls</div>
+          <div class="pc-price">$18.99</div>
+          <div class="pc-ft">
+            <div class="swatches"><div class="sw" style="background:#f4c5b5;"></div><div class="sw" style="background:#cc8098;"></div></div>
+            <button class="btn-cart" data-add="pink" title="Add to cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+          </div>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="#" class="pc">
+        <div class="pc-img">
+          <img src="img/cat-hats.png" alt="Labubu Bucket Hat" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="pc-body">
+          <div class="pc-name">Labubu Bucket Hat</div>
+          <div class="pc-price">$12.99</div>
+          <div class="pc-ft">
+            <div class="swatches"><div class="sw" style="background:#b89850;"></div><div class="sw" style="background:#c8b8a8;"></div><div class="sw" style="background:#5a3820;"></div></div>
+            <button class="btn-cart" data-add="hat" title="Add to cart"><svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></button>
+          </div>
+        </div>
+      </a>
+
+    </div>
+    <div class="ymyl-arr next"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></div>
+  </div>
+</section>
+
+<script>
+// Qty stepper
+function changeQty(d) {
+  var el = document.getElementById('qty');
+  var v = parseInt(el.textContent) + d;
+  if (v < 1) v = 1;
+  el.textContent = v;
+}
+
+// Color swatch select
+function selectColor(el) {
+  document.querySelectorAll('.csw').forEach(function(c){ c.classList.remove('sel'); });
+  el.classList.add('sel');
+  document.getElementById('colorName').textContent = el.dataset.name;
+}
+
+// Thumbnail select
+function setThumb(el) {
+  document.querySelectorAll('.thumb').forEach(function(t){ t.classList.remove('active'); });
+  el.classList.add('active');
+}
+
+// Accordion
+function toggleAcc(head) {
+  head.classList.toggle('open');
+  var body = head.nextElementSibling;
+  body.classList.toggle('open');
+}
+</script>
+
+<script>
+function productATC() {
+  const color = document.getElementById('colorName').textContent;
+  const qty = parseInt(document.getElementById('qty').textContent);
+  bubu.addToCart({ id: 'hoodie', name: 'Fluffy Bunny Hoodie', price: 22.99, img: 'img/card-hoodie.png', color, size: 'One Size (17cm)', qty });
+}
+function productBuyNow() {
+  productATC();
+  setTimeout(() => bubu.checkout(), 600);
+}
+function productWish() {
+  bubu.toggleWish({ id: 'hoodie', name: 'Fluffy Bunny Hoodie', price: 22.99, img: 'img/card-hoodie.png' });
+  document.getElementById('wishLabel').textContent = bubu.isWished('hoodie') ? 'In Wishlist ♡' : 'Add to Wishlist';
+}
+// Buy-with-PayPal style — disable native btn behaviour wrappers
+// Gallery arrows: cycle thumbnails
+(function () {
+  const arrs = document.querySelectorAll('.thumb-arr');
+  if (arrs.length < 2) return;
+  const thumbs = () => Array.from(document.querySelectorAll('.thumb'));
+  function shift(d) {
+    const t = thumbs();
+    const cur = t.findIndex(x => x.classList.contains('active'));
+    const next = (cur + d + t.length) % t.length;
+    t.forEach(x => x.classList.remove('active'));
+    t[next].classList.add('active');
+  }
+  arrs[0].onclick = () => shift(-1);
+  arrs[1].onclick = () => shift(1);
+})();
+// Init wish label
+window.addEventListener('load', () => {
+  if (bubu.isWished('hoodie')) document.getElementById('wishLabel').textContent = 'In Wishlist ♡';
+});
+</script>
+<script src="site.js"></script>
+</body>
+</html>
